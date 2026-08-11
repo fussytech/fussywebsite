@@ -34,7 +34,11 @@ if [ -n "$hits" ]; then
 else ok "no script tags"; fi
 
 echo "== no external hosts =="
-hits=$(grep -rhoE 'https?://[a-zA-Z0-9.-]+' src/ 2>/dev/null \
+# Only HTML and CSS can trigger a runtime fetch in a static site (markup and
+# stylesheets are what browsers parse for requests), so this check is scoped
+# to *.html/*.css. Text assets such as the font licence are deliberately out
+# of scope even though they contain URLs as prose.
+hits=$(grep -rhoE --include='*.html' --include='*.css' 'https?://[a-zA-Z0-9.-]+' src/ 2>/dev/null \
        | grep -vE '^https?://(fussytech\.com|www\.fussytech\.com|www\.sitemaps\.org|www\.w3\.org)$' \
        | sort -u || true)
 if [ -n "$hits" ]; then
