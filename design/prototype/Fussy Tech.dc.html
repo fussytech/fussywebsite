@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/broadsheet-9d7b64d0-ce0e-4eeb-8c80-9958b48cbc5f/styles.css">
+<script src="_ds/broadsheet-9d7b64d0-ce0e-4eeb-8c80-9958b48cbc5f/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;text-wrap:pretty;background:var(--color-bg);color:var(--color-text)}
+a{color:var(--color-accent)}a:hover{color:var(--color-accent-700)}
+</style>
+</helmet>
+
+<nav class="nav" style="position:sticky;top:0;z-index:20;background:var(--color-bg);padding-inline:max(clamp(20px,5vw,72px),calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));gap:28px">
+  <a class="nav-brand" href="#" onClick="{{ goHome }}" style="margin-right:auto;cursor:pointer;text-decoration:none;letter-spacing:-0.01em">Fussy Tech<span style="color:var(--color-accent)">.</span></a>
+  <a href="#" onClick="{{ goHome }}" aria-current="{{ curHome }}" style="cursor:pointer;white-space:nowrap">Home</a>
+  <a href="#" onClick="{{ goServices }}" aria-current="{{ curServices }}" style="cursor:pointer;white-space:nowrap">Services</a>
+  <button type="button" class="btn btn-primary" onClick="{{ goContact }}">Book a discovery call</button>
+</nav>
+
+<main style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px);font-size:17px;line-height:28px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <section style="padding:112px 0 84px">
+    <sc-if value="{{ plates }}" hint-placeholder-val="{{ true }}">
+      <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(42px,6vw,80px);line-height:clamp(45.5px,6.5vw,86.5px);letter-spacing:-0.02em;margin:0 0 0 -0.035em">
+        <span class="line cmyk-head" style="display:block"><span class="paper">We build the software</span><span class="plate plate-c" aria-hidden="true">We build the software</span><span class="plate plate-m" aria-hidden="true">We build the software</span><span class="plate plate-y" aria-hidden="true">We build the software</span></span>
+        <span class="line cmyk-head" style="display:block"><span class="paper">that does the work.</span><span class="plate plate-c" aria-hidden="true">that does the work.</span><span class="plate plate-m" aria-hidden="true">that does the work.</span><span class="plate plate-y" aria-hidden="true">that does the work.</span></span>
+      </h1>
+    </sc-if>
+    <sc-if value="{{ noPlates }}" hint-placeholder-val="{{ false }}">
+      <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(42px,6vw,80px);line-height:clamp(45.5px,6.5vw,86.5px);letter-spacing:-0.02em;margin:0 0 0 -0.035em">
+        <span style="display:block">We build the software</span>
+        <span style="display:block">that does the work.</span>
+      </h1>
+    </sc-if>
+    <p style="font-size:17px;line-height:28px;max-width:58ch;margin:42px 0 0">Fussy Tech Ltd builds apps and puts AI to work inside real businesses — a two-person operation or a group with fifteen thousand staff. We scope in a week, prototype in days, and leave you with something running in production and the source code in your own repository.</p>
+    <div style="display:flex;gap:15px;flex-wrap:wrap;margin-top:28px">
+      <button type="button" class="btn btn-primary" onClick="{{ goContact }}">Book a discovery call</button>
+      <button type="button" class="btn btn-ghost" onClick="{{ goServices }}">See what we do</button>
+    </div>
+  </section>
+
+  <sc-if value="{{ railOn }}" hint-placeholder-val="{{ true }}">
+  <section aria-label="What we do" style="padding:56px 0 70px">
+    <hr style="height:5px;border:0;margin:0;border-top:2px solid var(--color-text);border-bottom:1px solid var(--color-text)" />
+    <p style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;margin:0;padding:14px 0;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 70%, transparent)">
+      <span>Fussy Tech Ltd</span><span>Apps · AI · Automation</span><span>SME to enterprise</span><span>London, working remotely</span><span>Discovery call: free</span>
+    </p>
+    <hr style="height:0;border:0;border-top:1px solid var(--color-text);margin:0" />
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 70px;padding:14px 0 28px">
+      <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:28px"><span>Custom apps, web and mobile</span><span style="flex:1;min-width:28px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family:var(--font-heading);font-weight:600;font-size:17px;color:var(--color-accent-700)">01</span></p>
+      <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:28px"><span>AI agents and copilots</span><span style="flex:1;min-width:28px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family:var(--font-heading);font-weight:600;font-size:17px">02</span></p>
+      <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:28px"><span>Workflow automation</span><span style="flex:1;min-width:28px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family:var(--font-heading);font-weight:600;font-size:17px">03</span></p>
+      <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:28px"><span>Sales and marketing automation</span><span style="flex:1;min-width:28px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family:var(--font-heading);font-weight:600;font-size:17px">04</span></p>
+      <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:28px"><span>AI strategy and consulting</span><span style="flex:1;min-width:28px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 45%, transparent)"></span><span style="font-family:var(--font-heading);font-weight:600;font-size:17px">05</span></p>
+    </div>
+    <hr style="height:0;border:0;border-top:1px solid var(--color-text);margin:0" />
+  </section>
+  </sc-if>
+
+  <section style="padding:84px 0 70px">
+    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 70%, transparent);margin:0 0 14px">How we work</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:42px clamp(28px,4vw,64px);margin-top:14px">
+      <div>
+        <h2 style="font-size:24px;line-height:28px;letter-spacing:-0.01em;margin:0">Shipped, not slideware</h2>
+        <p style="font-size:15.5px;line-height:28px;margin:14px 0 0;color:color-mix(in srgb, var(--color-text) 78%, transparent);text-align:justify;hyphens:auto">A week to agree what the thing is. Days to a prototype you can click. Weeks to something in production doing real work for real people. We would rather show you a rough running system than a beautiful deck about one, because the running system is the only thing that finds the problems early.</p>
+      </div>
+      <div>
+        <h2 style="font-size:24px;line-height:28px;letter-spacing:-0.01em;margin:0">AI where it actually pays</h2>
+        <p style="font-size:15.5px;line-height:28px;margin:14px 0 0;color:color-mix(in srgb, var(--color-text) 78%, transparent);text-align:justify;hyphens:auto">We will happily talk you out of a model. Most of what a business calls an AI problem is a plumbing problem with a judgement call at the end — so we build the plumbing properly and spend the model only where judgement is genuinely needed. That is also the cheapest way to run it.</p>
+      </div>
+      <div>
+        <h2 style="font-size:24px;line-height:28px;letter-spacing:-0.01em;margin:0">Built to be handed over</h2>
+        <p style="font-size:15.5px;line-height:28px;margin:14px 0 0;color:color-mix(in srgb, var(--color-text) 78%, transparent);text-align:justify;hyphens:auto">Your repository, your cloud accounts, your data, documented as we go and tested where it counts. Keep us on for support if it suits you; take it in house if it does not. Nothing we build should need us to stay in the room for it to keep running.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,5vw,96px);align-items:center;padding:56px 0 84px">
+    <div>
+      <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 70%, transparent);margin:0 0 14px">In practice</span>
+      <h2 style="font-size:32px;line-height:42px;letter-spacing:-0.015em;margin:0">We run it ourselves first</h2>
+      <p style="font-size:15.5px;line-height:28px;margin:14px 0 0;max-width:48ch;color:color-mix(in srgb, var(--color-text) 78%, transparent);text-align:justify;hyphens:auto">Everything we sell, we run: pipelines that find and qualify our own leads, monitors that watch live feeds and text a person when something breaks, generation systems that grade their own output and adjust. It is why our estimates are honest — we have already paid for the parts that turn out to be harder than they look.</p>
+      <div style="margin-top:28px"><button type="button" class="btn btn-secondary" onClick="{{ goContact }}">Talk to us about yours</button></div>
+    </div>
+    <figure class="cmyk" style="margin:0;overflow:visible">
+      <div class="print" style="aspect-ratio:986 / 660"><image-slot id="ft-home-split" shape="rect" placeholder="Drop a photo of the team or a screen"></image-slot></div>
+    </figure>
+  </section>
+
+  <section style="padding:70px 0 98px">
+    <figure style="margin:0">
+      <blockquote style="font-family:var(--font-heading);font-style:italic;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:42px;letter-spacing:-0.01em;max-width:34ch;margin:0;text-indent:-0.475em">“Automation is only impressive when somebody stops doing the boring thing on Monday morning.”</blockquote>
+      <figcaption style="font-size:15.5px;line-height:28px;color:color-mix(in srgb, var(--color-text) 70%, transparent);margin:42px 0 0;text-indent:-1.045em">— Fussy Tech, working principle</figcaption>
+    </figure>
+  </section>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <section style="padding:84px 0 42px">
+    <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 70%, transparent);margin:0 0 14px">Services</span>
+    <h1 style="font-size:clamp(36px,5vw,64px);line-height:1.08;letter-spacing:-0.02em;margin:0 0 0 -0.035em;max-width:18ch">Five ways we get involved</h1>
+    <p style="font-size:17px;line-height:28px;max-width:58ch;margin:28px 0 0">Most engagements start with one of these and grow into two. Fixed scope where the work is known, a monthly retainer where it is not — and either way you can stop at the end of a month.</p>
+  </section>
+
+  <section style="padding:28px 0 84px;display:flex;flex-direction:column;gap:70px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+      <article style="display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:24px clamp(24px,4vw,64px);align-items:start">
+        <span class="cmyk-num" style="font-family:var(--font-heading);font-weight:600;font-size:64px">
+          <span class="paper">{{ s.n }}</span>
+          <span class="plate plate-c" aria-hidden="true">{{ s.n }}</span>
+          <span class="plate plate-m" aria-hidden="true">{{ s.n }}</span>
+          <span class="plate plate-y" aria-hidden="true">{{ s.n }}</span>
+        </span>
+        <div>
+          <h2 style="font-size:28px;line-height:34px;letter-spacing:-0.015em;margin:0">{{ s.title }}</h2>
+          <p style="font-size:16px;line-height:28px;margin:14px 0 0;max-width:62ch;color:color-mix(in srgb, var(--color-text) 82%, transparent)">{{ s.body }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+            <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="3">
+              <span class="tag tag-neutral">{{ t }}</span>
+            </sc-for>
+          </div>
+          <p style="font-size:14px;line-height:24px;margin:18px 0 0;color:color-mix(in srgb, var(--color-text) 62%, transparent)">{{ s.shape }}</p>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <section style="padding:0 0 98px">
+    <hr style="height:0;border:0;border-top:1px solid var(--color-text);margin:0 0 42px" />
+    <h2 style="font-size:28px;line-height:34px;margin:0">Not sure which one you need?</h2>
+    <p style="font-size:16px;line-height:28px;max-width:56ch;margin:14px 0 28px;color:color-mix(in srgb, var(--color-text) 78%, transparent)">Bring us the process that annoys you most. Thirty minutes is usually enough to tell you whether it is worth automating, and we will say so if it is not.</p>
+    <button type="button" class="btn btn-primary" onClick="{{ goContact }}">Book a discovery call</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <section style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px clamp(32px,6vw,110px);align-items:start;padding:84px 0 98px">
+    <div>
+      <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 70%, transparent);margin:0 0 14px">Contact</span>
+      <h1 style="font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0 0 0 -0.035em;max-width:16ch">Book a discovery call</h1>
+      <p style="font-size:17px;line-height:28px;max-width:52ch;margin:28px 0 0">Thirty minutes, no charge, no deck. You describe the process; we tell you whether software should touch it, roughly what it would take, and what we would do first.</p>
+      <div style="margin-top:42px">
+        <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:32px"><span style="color:color-mix(in srgb, var(--color-text) 62%, transparent)">Email</span><span style="flex:1;min-width:24px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 35%, transparent)"></span><a href="mailto:hello@fussytech.co.uk">hello@fussytech.co.uk</a></p>
+        <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:32px"><span style="color:color-mix(in srgb, var(--color-text) 62%, transparent)">Based</span><span style="flex:1;min-width:24px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 35%, transparent)"></span><span>London, working remotely</span></p>
+        <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:32px"><span style="color:color-mix(in srgb, var(--color-text) 62%, transparent)">Registered</span><span style="flex:1;min-width:24px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 35%, transparent)"></span><span>Fussy Tech Ltd, England &amp; Wales</span></p>
+        <p style="display:flex;align-items:baseline;gap:8px;margin:0;font-size:15.5px;line-height:32px"><span style="color:color-mix(in srgb, var(--color-text) 62%, transparent)">Reply time</span><span style="flex:1;min-width:24px;align-self:flex-end;margin-bottom:0.34em;border-bottom:1px dotted color-mix(in srgb, var(--color-text) 35%, transparent)"></span><span>Same working day</span></p>
+      </div>
+    </div>
+
+    <div>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:20px">
+          <div class="field"><label for="ft-name">Your name</label><input class="input" id="ft-name" required="{{ true }}" placeholder="Alex Whitfield" /></div>
+          <div class="field"><label for="ft-company">Company</label><input class="input" id="ft-company" placeholder="Whitfield Logistics Ltd" /></div>
+          <div class="field"><label for="ft-email">Work email</label><input class="input" id="ft-email" type="email" required="{{ true }}" placeholder="alex@company.co.uk" /></div>
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend style="font-size:12px;margin-bottom:8px;color:color-mix(in srgb, var(--color-text) 70%, transparent);padding:0">Size of organisation</legend>
+            <div style="display:flex;flex-wrap:wrap;gap:16px">
+              <label class="radio"><input type="radio" name="ft-size" defaultChecked="{{ true }}" /><span class="dot"></span>1–50</label>
+              <label class="radio"><input type="radio" name="ft-size" /><span class="dot"></span>50–500</label>
+              <label class="radio"><input type="radio" name="ft-size" /><span class="dot"></span>500+</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="ft-brief">What are you trying to fix?</label><textarea class="input" id="ft-brief" placeholder="Three people spend two days a month rekeying orders between our shop and our accounts system."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Request the call</button>
+          <p style="font-size:12px;line-height:20px;margin:0;color:color-mix(in srgb, var(--color-text) 55%, transparent)">We reply from a real inbox, once. No sequence, no newsletter.</p>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:34px 0">
+          <h2 style="font-size:28px;line-height:34px;margin:0">That's with us.</h2>
+          <p style="font-size:16px;line-height:28px;margin:14px 0 28px;max-width:40ch;color:color-mix(in srgb, var(--color-text) 78%, transparent)">We'll come back today with two or three times that work. If it is urgent, email us directly and say so in the subject line.</p>
+          <button type="button" class="btn btn-secondary" onClick="{{ resetForm }}">Send another</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<footer style="padding:42px 0 56px;font-size:13px;line-height:28px;color:color-mix(in srgb, var(--color-text) 70%, transparent);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;border-top:1px solid var(--color-divider)">
+  <span style="margin-right:auto">Fussy Tech Ltd — apps, AI and automation. London.</span>
+  <a href="#" onClick="{{ goServices }}" style="cursor:pointer">Services</a>
+  <a href="mailto:hello@fussytech.co.uk">hello@fussytech.co.uk</a>
+</footer>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;plateHeadings&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Print treatment&quot;},&quot;showIndexRail&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Print treatment&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', sent: false };
+
+  go(p) {
+    return (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      this.setState({ page: p });
+      window.scrollTo(0, 0);
+    };
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const cur = (k) => (p === k ? 'page' : undefined);
+    return {
+      isHome: p === 'home', isServices: p === 'services', isContact: p === 'contact',
+      goHome: this.go('home'), goServices: this.go('services'), goContact: this.go('contact'),
+      curHome: cur('home'), curServices: cur('services'), curContact: cur('contact'),
+      plates: this.props.plateHeadings ?? true,
+      noPlates: !(this.props.plateHeadings ?? true),
+      railOn: this.props.showIndexRail ?? true,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      resetForm: () => this.setState({ sent: false }),
+      services: [
+        { n: '01', title: 'Custom app development', body: 'Web and mobile products built end to end — the interface, the API behind it, the database under that, and the deployment pipeline that puts it live. We work in the open: your repository, weekly builds you can use, and a scope we re-cut with you rather than defend.',
+          tags: ['Web apps', 'Mobile', 'APIs & integrations', 'Internal tools'], shape: 'Typical shape — 4 to 12 weeks, fixed scope, source handed over at every milestone.' },
+        { n: '02', title: 'AI agents and copilots', body: 'Assistants that do the job rather than demo it: reading your documents, drafting the reply, scoring the lead, flagging the exception — inside the tools your team already has open. We define what the agent is allowed to decide alone, and what it must hand to a person.',
+          tags: ['Retrieval over your data', 'Drafting & triage', 'Human-in-the-loop', 'Evaluation'], shape: 'Typical shape — a two-week pilot on one workflow, then rollout once it beats the manual baseline.' },
+        { n: '03', title: 'Workflow automation', body: 'The manual chain between two systems, replaced by a pipeline that runs on schedule, retries when a supplier is down, and tells a named human when it genuinely cannot proceed. Most of the value in an automation project is in the failure cases, so that is where we spend the time.',
+          tags: ['Scheduled pipelines', 'Data plumbing', 'Alerting', 'Monitoring'], shape: 'Typical shape — 2 to 6 weeks per workflow, or a monthly retainer across a backlog of them.' },
+        { n: '04', title: 'Sales and marketing automation', body: 'One pipeline from a blank list to a live conversation: discovery, enrichment, scoring against your ideal customer, sequenced outreach that stops the moment someone replies, and a record of every touch. Built to run on your domain and your data, at a volume your deliverability survives.',
+          tags: ['Prospect discovery', 'Enrichment & scoring', 'Sequenced outreach', 'Reply detection'], shape: 'Typical shape — a working pipeline in 2 to 4 weeks, then tuned against your reply rates.' },
+        { n: '05', title: 'AI strategy and consulting', body: 'Two weeks to decide what to automate first, what to leave well alone, and what the numbers have to look like for any of it to be worth doing. You get a ranked list with effort and payback against each line, and a first project scoped tightly enough to start on Monday.',
+          tags: ['Opportunity audit', 'Build vs buy', 'Cost modelling', 'Roadmap'], shape: 'Typical shape — a fixed-price two-week audit; the fee comes off the first build if you go ahead.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
