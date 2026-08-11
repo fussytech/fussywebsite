@@ -90,8 +90,8 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-headi
    .sep-c/.sep-m/.sep-y/.sep-k. The plates are extracted live by the SVG
    feColorMatrix filters in print-plates.js, the system's own defs —
    inlined in the compiled bundle every template page loads, and a
-   page that links styles.css directly adds
-   <script src="print-plates.js"></script> itself (the defs must be in
+   page that links styles.css directly adds a script element loading
+   print-plates.js itself (the defs must be in
    the document: a data-URI filter reference would not survive Chromium,
    and external-file references are unreliable across engines) — nudged
    a few pixels out of register, and multiplied
