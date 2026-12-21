@@ -11,7 +11,8 @@ fail=0
 err() { printf '  FAIL: %s\n' "$1"; fail=1; }
 ok()  { printf '  ok:   %s\n' "$1"; }
 
-PAGES=(src/index.html src/services/index.html src/contact/index.html src/privacy/index.html)
+PAGES=(docs/index.html docs/services/index.html docs/contact/index.html docs/privacy/index.html
+       docs/cabseyes/privacy/index.html docs/cabseyes/support/index.html)
 
 echo "== pages exist =="
 for p in "${PAGES[@]}"; do
@@ -22,13 +23,13 @@ done
 if [ $fail -ne 0 ]; then echo; echo "FAIL (pages missing)"; exit 1; fi
 
 echo "== no design-canvas syntax survived =="
-hits=$(grep -rlE '<x-dc|<sc-if|<sc-for|<helmet|\{\{|onClick=' src/ 2>/dev/null || true)
+hits=$(grep -rlE '<x-dc|<sc-if|<sc-for|<helmet|\{\{|onClick=' docs/ 2>/dev/null || true)
 if [ -n "$hits" ]; then
   for f in $hits; do err "template syntax in $f"; done
 else ok "clean"; fi
 
 echo "== zero JavaScript =="
-hits=$(grep -rl '<script' src/ 2>/dev/null || true)
+hits=$(grep -rl '<script' docs/ 2>/dev/null || true)
 if [ -n "$hits" ]; then
   for f in $hits; do err "script tag in $f"; done
 else ok "no script tags"; fi
@@ -38,7 +39,7 @@ echo "== no external hosts =="
 # stylesheets are what browsers parse for requests), so this check is scoped
 # to *.html/*.css. Text assets such as the font licence are deliberately out
 # of scope even though they contain URLs as prose.
-hits=$(grep -rhoE --include='*.html' --include='*.css' 'https?://[a-zA-Z0-9.-]+' src/ 2>/dev/null \
+hits=$(grep -rhoE --include='*.html' --include='*.css' 'https?://[a-zA-Z0-9.-]+' docs/ 2>/dev/null \
        | grep -vE '^https?://(fussytech\.com|www\.fussytech\.com|www\.sitemaps\.org|www\.w3\.org)$' \
        | sort -u || true)
 if [ -n "$hits" ]; then
@@ -46,11 +47,11 @@ if [ -n "$hits" ]; then
 else ok "self-contained"; fi
 
 echo "== correct contact address =="
-if grep -rq 'fussytech\.co\.uk' src/; then err "stale .co.uk address present"; else ok "no .co.uk"; fi
-if grep -rq 'sales@fussytech\.com' src/; then ok "sales@ present"; else err "sales@fussytech.com missing"; fi
+if grep -rq 'fussytech\.co\.uk' docs/; then err "stale .co.uk address present"; else ok "no .co.uk"; fi
+if grep -rq 'sales@fussytech\.com' docs/; then ok "sales@ present"; else err "sales@fussytech.com missing"; fi
 
 echo "== no response-time promise =="
-if grep -riq 'same working day' src/; then err "reply-time promise present"; else ok "no promise"; fi
+if grep -riq 'same working day' docs/; then err "reply-time promise present"; else ok "no promise"; fi
 
 echo "== statutory disclosure on every page =="
 for p in "${PAGES[@]}"; do
@@ -69,12 +70,12 @@ done
 [ $meta_fail -eq 0 ] && ok "metadata complete"
 
 echo "== internal links resolve =="
-links=$(grep -rhoE 'href="/[^"#]*"' src/ | sed 's/href="//;s/"$//' | sort -u)
+links=$(grep -rhoE 'href="/[^"#]*"' docs/ | sed 's/href="//;s/"$//' | sort -u)
 link_fail=0
 for link in $links; do
   case "$link" in
-    */) target="src${link}index.html" ;;
-    *)  target="src${link}" ;;
+    */) target="docs${link}index.html" ;;
+    *)  target="docs${link}" ;;
   esac
   if [ ! -f "$target" ]; then err "broken link $link -> $target"; link_fail=1; fi
 done
